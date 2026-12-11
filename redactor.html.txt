@@ -3,8 +3,69 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pixel</title>
-    <style>body {
+    <title>Piksel</title>
+    <style>
+body {
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    min-height: 100vh;
+    background: url(https://i.pinimg.com/736x/e5/2a/6e/e52a6ec9260551896f5b6de839e7ab4a.jpg);
+    background-size: cover;
+    font-family: "VT323", monospace;
+    background-repeat: repeat-x no-repeat;
+}
+
+.ostatok {
+    display:flex;
+    width:100vw;
+    height:80vh;
+}
+
+.col1{
+    width:50%;
+    height:100%;
+    font-size:30px;
+    padding-left:20px
+}
+.col2{
+    width:50vh;
+    height:100vw;
+}
+.col2 img {
+    height: 50vh;
+    width: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+}
+.btn_container{
+    width:100vw;
+    height:20vh;
+    display:flex;
+    justify-content:  center;
+}
+.btn{
+    background: #FA8A0A;
+    color: white;
+    font-weight: bold;
+    width: fit-content;
+    height: 4em;
+    padding: 0 2em;
+    display: flex;
+    align-items: center;
+    border:1px solid black;
+    user-select: none;
+    cursor: pointer;
+}
+.btn:active {
+    background: white;
+    color: #FA8A0A;
+}
+    </style>
+
+    <style>
+body {
     width: 100vw;
     height: 100vh;
     margin: 0;
@@ -60,16 +121,39 @@
 }
 
 
+
 .cell{
     background-color: rgb(62,62,62);
     width: 10px;
     height: 10px;
 }
     </style>
-</head>
 
+    <style>
+    .field-container { display: none; }
+    </style></head>
 <body>
-    <div class="field-container">
+    <div class="ostatok">
+        <div class="col1">
+            <div Class="title">
+                <h1>FoxPix</h1>
+            </div>
+            <div class="opis">
+                <p>FoxPix - это пиксельный графический редактор, который поможет вам реализовать любые ваши креативные идеи! Творите вместе с нами!:3</p>
+            </div>
+        </div>
+        <div class="col2">
+            <img src="https://static-algoritmika-org.ngcdn.ru/uploads/student/70233722/6af70d48aefe4.png">
+        </div>
+
+    </div>
+    <div class="btn_container">
+        <div class="btn">
+            Начать творить</div>
+    </div>
+
+
+<div class="field-container">
         <div class="color-palette">
             <div class="color-cell red selected"></div>
             <div class="color-cell green"></div>
@@ -90,7 +174,7 @@ function get_result_from_cookie(){
     let cookies = document.cookie.split('; ')
     for (let i=0; i<cookies.length; i+=1){
         let cookie = cookies[i].split('=')
- 
+
         if (cookie[0] =='pixel-result'){
             return cookie[1]
         }
@@ -104,14 +188,14 @@ var COLORS = [
     "rgb(83, 15, 255)",
     "rgb(255, 236, 26)",
     "rgb(142, 229, 255)",
-]    
+]
 let field = document.querySelector('.field')
 
 
 let temp_result = get_result_from_cookie()
 
 if (temp_result!='0'*450){
-    
+
     for (let i=0; i<450;i+=1){
         let cell = document.createElement('div')
         cell.classList.add('cell')
@@ -134,9 +218,6 @@ for (let i = 0; i <450; i+=1){
 
 
 
-
-
-
 var IS_CLICKED = false;
 
 
@@ -151,9 +232,9 @@ document.addEventListener('mouseup',function(){
 
 
 
-
 var CURRENT_COLOR = "rgb(255,102,46)"
 var DEFAULT_COLOR = "rgb(62,62,62)"
+
 
 
 var COLOR_MAP = {
@@ -163,7 +244,6 @@ var COLOR_MAP = {
     "yellow": "rgb(255, 236, 26)",
     "skyblue": "rgb(142, 229, 255)"
 }
-
 
 
 
@@ -188,10 +268,6 @@ for (let i = 0; i< cells.length; i++){
 
 
 
-
-
-
-
 let color_cells = document.querySelectorAll('.color-cell')
 for (let i=0; i<color_cells.length; i+=1){
     color_cells[i].addEventListener('click', function(){
@@ -199,7 +275,7 @@ for (let i=0; i<color_cells.length; i+=1){
         document.querySelector('.selected').classList.remove('selected')
         this.classList.add('selected')
     })
-   
+
 }
 
 
@@ -217,9 +293,9 @@ setInterval(function(){
             }
         }
         result+=colorIndex;
-       
+
     }
- 
+
     document.cookie = `pixel-result=${result};max-age=1000000`;
 
 
@@ -232,10 +308,16 @@ eraser.addEventListener('click', function(){
     eraser.classList.add('selected')
     CURRENT_COLOR = COLORS[0]
 
+})
+</script>
 
-})</script>
+<script>
+document.querySelector('.btn').addEventListener('click', function(){
+    document.querySelector('.ostatok').style.display = 'none';
+    document.querySelector('.btn_container').style.display = 'none';
+    document.querySelector('.field-container').style.display = 'flex';
+});
+</script>
+
 </body>
 </html>
-
-
-
